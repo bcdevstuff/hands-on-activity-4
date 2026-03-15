@@ -1,0 +1,652 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 50px;
+    padding: 20px;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+.hover-img {
+    background-color: #000;
+    color: #fff;
+    display: block;
+    margin: 0; 
+    max-width: 410px;
+    min-width: 400px;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+}
+
+.hover-img * {
+    box-sizing: border-box;
+    transition: all 0.45s ease;
+}
+
+.hover-img:before, .hover-img:after {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-top: 32px solid rgba(0, 0, 0, 0.5);
+    border-bottom: 32px solid rgba(0, 0, 0, 0.5);
+    position: absolute;
+    top: 0; bottom: 0; left: 0; right: 0;
+    content: '';
+    transition: all 0.3s ease;
+    z-index: 1;
+    opacity: 0;
+    transform: scaleY(2);
+}
+
+.hover-img img {
+    vertical-align: top;
+    max-width: 100%;
+}
+
+.hover-img figcaption {
+    position: absolute;
+    top: 0; bottom: 0; left: 0; right: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    z-index: 2;
+    transition-delay: 0.1s;
+    font-size: 24px;
+    font-family: sans-serif;
+    text-transform: uppercase;
+}
+
+.hover-img:hover:before, .hover-img:hover:after { transform: scale(1); opacity: 1; }
+.hover-img:hover > img { opacity: 0.7; }
+.hover-img:hover figcaption { opacity: 1; }
+
+.image-container {
+    position: relative;
+    display: inline-block;
+}
+
+.text-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    padding: 1rem;
+    font-size: 2rem;
+    font-weight: 100;
+    color: white;
+    backdrop-filter: blur(8px) brightness(80%);
+    font-family: sans-serif;
+}
+
+.floating-stack {
+    background: #3365a4;
+    color: #fff;
+    height: 300px;
+    width: 320px;
+    border-radius: 1rem;
+    overflow-y: auto;
+    font-family: sans-serif;
+}
+
+.floating-stack dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    align-items: center;
+}
+
+.floating-stack dt {
+    position: sticky;
+    top: 0.5rem;
+    left: 0.5rem;
+    font-weight: bold;
+    background: #263238;
+    color: #cfd8dc;
+    height: 2.5rem;
+    width: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-column: 1;
+    margin-left: 5px;
+}
+
+.floating-stack dd {
+    grid-column: 2;
+    margin: 0;
+    padding: 0.75rem;
+}
+
+.image-card {
+    display: inline-block;
+    box-sizing: border-box;
+    margin: 1rem;
+    width: 240px;
+    height: 320px;
+    padding: 8px;
+    border-radius: 1rem;
+    background-size: cover; 
+    background-position: center;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 25px 50px -12px;
+    transition: transform 1s ease 0s;
+}
+
+.perspective-left {
+    background-image: url("GirlCouple.png");
+    transform: perspective(1500px) rotateY(15deg);
+}
+
+.perspective-left:hover {
+    transform: perspective(3000px) rotateY(5deg);
+}
+
+.perspective-right {
+    background-image: url("BoyCouple.png");
+    transform: perspective(1500px) rotateY(-15deg);
+}
+
+.perspective-right:hover {
+    transform: perspective(3000px) rotateY(-5deg);
+}
+
+.focus-form {
+    border: 2px solid #CCBC82;
+    padding: 15px;
+    border-radius: 8px;
+    background: white;
+    font-family: sans-serif;
+    max-width: 320px;
+    transition: background 0.3s ease;
+}
+
+.focus-form:focus-within {
+    background: #7CF0BD;
+}
+
+label {
+    display: inline-block;
+    width: 80px;
+    font-size: 14px;
+}
+
+input {
+    margin: 4px 0;
+    padding: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.w3rcontainer {
+    border: 1px solid #cccfdb;
+    padding: 20px;
+    border-radius: 1rem;
+    background: #fff;
+    max-width: 500px;
+    font-family: sans-serif;
+}
+
+.element {
+    padding: 20px;
+    height: 200px;
+    width: 100%;
+    background-color: blue;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.5s ease;
+}
+
+.element p {
+    text-align: center;
+    color: black;
+    font-size: 1.5em;
+    margin: 0;
+}
+
+.element:fullscreen {
+    background-color: yellow;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.element:fullscreen p {
+    font-size: 4em;
+}
+
+.tiles {
+    width: 100%;
+    font-size: 0; 
+    margin: 0; 
+    font-family: sans-serif;
+}
+
+.tile {
+    width: 250px;
+    display: inline-block;
+    text-align: center; 
+    vertical-align: top;
+    margin-right: 10px;
+}
+
+.tile h2 {
+    font-size: 20px;
+    margin-top: 10px;
+    color: #333;
+}
+
+.hover-menu {
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+    min-width: 340px;
+    max-width: 480px;
+    max-height: 250px;
+    width: 100%;
+    background: #000;
+    text-align: center;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+.hover-menu * {
+    box-sizing: border-box;
+}
+
+.hover-menu img {
+    position: relative;
+    max-width: 100%;
+    top: 0;
+    right: 0;
+    opacity: 1;
+    transition: 0.3s ease-in-out;
+}
+
+.hover-menu div {
+    position: absolute;
+    top: 0;
+    left: -120px;
+    width: 120px;
+    height: 100%;
+    padding: 8px 4px;
+    background: #000;
+    transition: 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hover-menu div a {
+    display: block;
+    line-height: 2;
+    color: #fff;
+    text-decoration: none;
+    opacity: 0.8;
+    padding: 5px 15px;
+    position: relative;
+    transition: 0.3s ease-in-out;
+    font-size: 14px;
+}
+
+.hover-menu div a:hover {
+    text-decoration: underline;
+    opacity: 1;
+}
+
+.hover-menu:hover img {
+    opacity: 0.5;
+    right: -120px;
+}
+
+.hover-menu:hover div {
+    left: 0;
+    opacity: 1;
+}
+
+.reference {
+    position: relative;
+    background: #CC56FF;
+    width: 100px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: sans-serif;
+    cursor: pointer;
+}
+
+.popout-menu {
+    position: absolute;
+    visibility: hidden;
+    left: 100%;
+    background: #FF89CC;
+    color: white;
+    padding: 16px;
+    width: max-content;
+    z-index: 10;
+}
+
+.reference:hover > .popout-menu,
+.reference:focus > .popout-menu,
+.reference:focus-within > .popout-menu {
+    visibility: visible;
+}
+
+.hover-div ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.hover-div li {
+  float: left;
+}
+
+.hover-div li a {
+  position: relative;
+  display: block;
+  color: #000;
+  text-align: center;
+  padding: 8px 12px;
+  text-decoration: none;
+  z-index: 0;
+  font-family: sans-serif;
+}
+
+.hover-div li a:before {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 100%;
+  bottom: 0;
+  left: 0;
+  background-color: #F68026;
+  z-index: -1;
+  transform: scale(0);
+  transition: transform 0.5s ease-in-out;
+}
+
+.hover-div li a:hover:before,
+.hover-div li a:focus:before {
+  transform: scale(1);
+}
+
+.hover-div li a:hover {
+    color: #fff;
+}
+
+.striped-background-box {
+    width: 400px;
+    height: 150px;
+    border-radius: 8px;
+    background: repeating-linear-gradient(45deg, #3498db, #3498db 10px, #2980b9 10px, #2980b9 20px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.css-shapes {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.css-circle {
+    width: 100px;
+    height: 100px;
+    background: #e74c3c;
+    border-radius: 50%;
+}
+
+.css-triangle {
+    width: 0;
+    height: 0;
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+    border-bottom: 100px solid #f1c40f;
+}
+
+.mosaic-container {
+    display: grid;
+    grid-template-columns: 100px 100px;
+    grid-template-rows: 100px 100px;
+    gap: 10px;
+}
+
+.mosaic-item {
+    background-color: #7f8c8d;
+    border-radius: 4px;
+}
+
+.m-1 {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    background-color: #1abc9c;
+}
+
+.m-2 {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.m-3 {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.custom-chk {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 35px;
+    cursor: pointer;
+    font-size: 18px;
+    user-select: none;
+    font-family: sans-serif;
+}
+
+.custom-chk input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.chk-mark {
+    position: absolute;
+    left: 0;
+    height: 25px;
+    width: 25px;
+    background-color: #ddd;
+    border-radius: 4px;
+}
+
+.custom-chk:hover input ~ .chk-mark {
+    background-color: #ccc;
+}
+
+.custom-chk input:checked ~ .chk-mark {
+    background-color: #2196F3;
+}
+
+.chk-mark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 9px;
+    top: 5px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+.custom-chk input:checked ~ .chk-mark:after {
+    display: block;
+}
+
+.custom-select-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    font-family: sans-serif;
+}
+
+.custom-select-text::selection {
+    color: white;
+    background-color: #FF5722;
+}
+
+.ribbon-box {
+    width: 250px;
+    height: 150px;
+    position: relative;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    font-family: sans-serif;
+}
+
+.ribbon {
+    position: absolute;
+    right: -5px;
+    top: -5px;
+    z-index: 1;
+    overflow: hidden;
+    width: 75px;
+    height: 75px;
+    text-align: right;
+}
+
+.ribbon span {
+    font-size: 10px;
+    font-weight: bold;
+    color: #FFF;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 20px;
+    transform: rotate(45deg);
+    width: 100px;
+    display: block;
+    background: linear-gradient(#F70505 0%, #8F0808 100%);
+    box-shadow: 0 3px 10px -5px rgba(0, 0, 0, 1);
+    position: absolute;
+    top: 19px;
+    right: -21px;
+}
+
+.custom-scrollbar-box {
+    width: 300px;
+    height: 150px;
+    overflow-y: scroll;
+    background: white;
+    padding: 15px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font-family: sans-serif;
+}
+
+.custom-scrollbar-box::-webkit-scrollbar {
+    width: 12px;
+}
+
+.custom-scrollbar-box::-webkit-scrollbar-track {
+    background: #e0e0e0;
+    border-radius: 4px;
+}
+
+.custom-scrollbar-box::-webkit-scrollbar-thumb {
+    background-color: #9C27B0;
+    border-radius: 4px;
+    border: 3px solid #e0e0e0;
+}
+
+.clean-tooltip {
+    position: relative;
+    display: inline-block;
+    border-bottom: 2px dotted #333;
+    font-size: 20px;
+    cursor: pointer;
+    font-family: sans-serif;
+}
+
+.clean-tooltip .clean-tooltip-text {
+    visibility: hidden;
+    width: 200px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 10px;
+    position: absolute;
+    z-index: 1;
+    bottom: 150%;
+    left: 50%;
+    margin-left: -100px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.clean-tooltip .clean-tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+}
+
+.clean-tooltip:hover .clean-tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+.clean-zebra {
+    border-collapse: collapse;
+    width: 400px;
+    background: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    font-family: sans-serif;
+}
+
+.clean-zebra th, 
+.clean-zebra td {
+    text-align: left;
+    padding: 12px;
+}
+
+.clean-zebra tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.clean-zebra th {
+    background-color: #607D8B;
+    color: white;
+}
+
+.clean-spinner {
+    border: 8px solid #ddd;
+    border-top: 8px solid #9C27B0;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
